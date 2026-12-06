@@ -1,39 +1,44 @@
-# Fault Detection Identification & Classification (FDIC) System For Grid-Connected PV Systems
-This repository includes the files and codes written to create, train, and evaluate several machine learning-based FDIC system designs. They are related to a research paper titled:  A Three-Stage Fault Diagnosis Framework for Grid-Connected Photovoltaic Systems: Machine versus Deep Learning Approaches, authored by Dr. Majd G. Batarseh, Sandy Y. Miguel, Moutaz H. Abushabab, and Mayar B. Alkhawajah. The purpose of creating this repository is to make the codes used to implement the methodology explained in the research paper available for everyone for all purposes.
+# Fault Detection Identification & Classification (FDIC) System for Grid-Connected PV Systems
 
-The repository includes two python files to preprocess the two datasets used in this study:
-1- NIST Dataset Preprocessing.py
-2- Simulink Dataset Preprocessing.py
+This repository contains the code used to create, train, and evaluate several machine learning-based FDIC system designs. This work accompanies the research paper titled *"A Three-Stage Fault Diagnosis Framework for Grid-Connected Photovoltaic Systems: Machine versus Deep Learning Approaches,"* authored by Dr. Majd G. Batarseh, Sandy Y. Miguel, Moutaz H. Abushabab, and Mayar B. Alkhawajah. The repository is publicly available to reproduce and build upon the methodology presented in the paper.
 
-The datasets have to be downloaded by the beneficiaries of this repository externally (Explained down). 
+## Repository Contents
 
-Two other Python files are included to create and train Model 1, the deep learning model, on both datasets:
-1- Model 1 Training on the NIST Dataset.py
-2- Model 1 Training on the Simulink Dataset.py
+The datasets must be downloaded externally by users (see the setup instructions below). The repository includes the following scripts and notebooks:
 
-For Model 2, the classical ML Model, two additional Python files have been included:
-1- Model 2 Training on the NIST Dataset.py
-2- Model 2 Training on the Simulink Dataset.py
+**Data Preprocessing**
+1. `NIST Dataset Preprocessing.py`
+2. `Simulink Dataset Preprocessing.py`
 
-For implementation of the methodology of determining the thresholds for the detection processes, two Jupyter Notebook files are included:
-1- NIST Threshold Plots.ipynb
-2- Simulink Threshold Plots.ipynb
+**Model 1 (Deep Learning) Training**
+1. `Model 1 Training on the NIST Dataset.py`
+2. `Model 1 Training on the Simulink Dataset.py`
 
-For final comprehensive evaluation of both model pipelines, two Jupyter Notebook files are included:
-1- Models Testing NIST.ipynb
-2- Models Testing Simulink.ipynb
+**Model 2 (Classical ML) Training**
+1. `Model 2 Training on the NIST Dataset.py`
+2. `Model 2 Training on the Simulink Dataset.py`
 
+**Threshold Determination**
+1. `NIST Threshold Plots.ipynb`
+2. `Simulink Threshold Plots.ipynb`
 
-The following steps have to be followed for downloading the datasets, and setting up the environment:
-1- Download the folder "FDIC System Files" included in this repository into yoour PC.
-2- Inside the folder "FDIC System Files" create three sub-folders and name them: "Figures", "Data", "Models".
-3- For both sub-folder "Data" and "Models", create two additional sub-folders and name them: "NIST" and "Simulink".
-4- Go to the website of the American National Institute of Standards and Technology, specifically this [link](https://pvdata.nist.gov/), and bulk download their dataset choosing the year 2017, and the dataset whose instances are measure at 1 second intervals.
-5- After downloading the NIST dataset, A compressed file named "onesec-Ground-2017.zip". Its contents has to be extracted and saved into a folder named: "onesec-Ground-2017", and moved into the sub-folder "NIST" inside the sub-folder "Data".
-6- Download the contents of the folder "Simulink Dataset" in this repository, the two .xlsx files, and store them inside the sub-folder "Simulink" inside the sub-folder "Data".
-7- The order at which the files are run is very important as doing otherwise will lead to runtime errors, and because th results of running some files are needed to run other files like the threshold values. The order is shown below:
+**Comprehensive Model Evaluation**
+1. `Models Testing NIST.ipynb`
+2. `Models Testing Simulink.ipynb`
 
-  1- Run the files "NIST Dataset Preprocessing.py", and "Simulink Dataset Preprocessing.py".
-  2- Run the files "Model 1 Training on the NIST Dataset.py", "Model 1 Training on the Simulink Dataset.py", "Model 2 Training on the NIST Dataset.py", and "Model 2 Training on the Simulink Dataset.py".
-  3- Run the files "NIST Threshold Plots.ipynb", and "Simulink Threshold Plots.ipynb".
-  4- Run the files "Models Testing NIST.ipynb", and "Models Testing Simulink.ipynb".
+## Setup and Execution
+
+Follow these steps to download the datasets, configure the directory structure, and run the pipeline:
+
+1. Download the `FDIC System Files` folder from this repository to your PC.
+2. Inside `FDIC System Files`, create three subfolders named `Figures`, `Data`, and `Models`.
+3. Inside both `Data` and `Models`, create two additional subfolders named `NIST` and `Simulink`.
+4. Visit the [National Institute of Standards and Technology (NIST) PV Data portal](https://pvdata.nist.gov/) and bulk download the **2017** dataset measured at **1-second intervals**.
+5. Extract the downloaded compressed file (`onesec-Ground-2017.zip`) into a folder named `onesec-Ground-2017`, and move that folder into `Data/NIST`.
+6. Download the two `.xlsx` files from the `Simulink Dataset` folder in this repository and store them inside `Data/Simulink`.
+7. Execute the files in the exact order listed below. Running them out of sequence will cause runtime errors, as later scripts depend on outputs and threshold values generated by earlier steps:
+
+    1. Run `NIST Dataset Preprocessing.py` and `Simulink Dataset Preprocessing.py`.
+    2. Run `Model 1 Training on the NIST Dataset.py`, `Model 1 Training on the Simulink Dataset.py`, `Model 2 Training on the NIST Dataset.py`, and `Model 2 Training on the Simulink Dataset.py`.
+    3. Run `NIST Threshold Plots.ipynb` and `Simulink Threshold Plots.ipynb`.
+    4. Run `Models Testing NIST.ipynb` and `Models Testing Simulink.ipynb`.
